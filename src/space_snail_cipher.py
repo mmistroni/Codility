@@ -1,14 +1,18 @@
 # https://www.codewars.com/kata/6a37e118ef0c62f1772b6c6d
 
+CW_DIRS = [(1, 0), (0, -1), (-1, 0), (0, 1)]   # Down, Left, Up, Right
+CCW_DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]  # Down, Right, Up, Left
+
+
 ORIENTATIONS = {
-    1: ((1, 0), 'CW'),   # Down, Clockwise
-    2: ((1, 0), 'CCW'),  # Down, Counter-Clockwise
-    3: ((-1, 0), 'CW'),  # Up, Clockwise
-    4: ((-1, 0), 'CCW'), # Up, Counter-Clockwise
-    5: ((0, 1), 'CW'),   # Right, Clockwise
-    6: ((0, 1), 'CCW'),  # Right, Counter-Clockwise
-    7: ((0, -1), 'CW'),  # Left, Clockwise
-    8: ((0, -1), 'CCW')  # Left, Counter-Clockwise
+    1: ((1, 0), "CW"),    # Down, Clockwise
+    2: ((1, 0), "CCW"),   # Down, Counter-Clockwise
+    3: ((0, 1), "CW"),    # Right, Clockwise
+    4: ((0, 1), "CCW"),   # Right, Counter-Clockwise
+    5: ((-1, 0), "CW"),   # Up, Clockwise
+    6: ((-1, 0), "CCW"),  # Up, Counter-Clockwise
+    7: ((0, -1), "CW"),   # Left, Clockwise
+    8: ((0, -1), "CCW"),  # Left, Counter-Clockwise
 }
 
 def parse_key(key: int) -> tuple[bool, int, int]:
