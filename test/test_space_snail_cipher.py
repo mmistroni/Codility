@@ -1,7 +1,8 @@
 from ast import In
 from modulefinder import test
 import unittest
-from src.space_snail_cipher import encode, decode, get_orientation_rules, parse_key
+from src.space_snail_cipher import encode, decode, get_orientation_rules, parse_key,\
+    generate_spiral_path
 
 """
 Description:
@@ -200,6 +201,29 @@ class MyTestCase(unittest.TestCase):
             
         with self.assertRaises((KeyError, ValueError)):
             get_orientation_rules(9)
+
+    #### we need to implement this to understand how to implement orientation
+    def test_length_one_returns_origin_only(self):
+        self.assertEqual(generate_spiral_path(1, 1, 0), [(0, 0)])
+
+    def test_length_two_turns_after_first_step(self):
+        self.assertEqual(
+            generate_spiral_path(2, 1, 0),
+            [(0, 0), (1, 0)],
+        )
+
+    def test_length_three_completes_two_legs_of_one(self):
+        self.assertEqual(
+            generate_spiral_path(3, 1, 0),
+            [(0, 0), (1, 0), (1, -1)],
+        )
+
+    def test_length_five_walks_two_steps_up(self):
+        self.assertEqual(
+            generate_spiral_path(5, 1, 0),
+            [(0, 0), (1, 0), (1, -1), (0, -1), (-1, -1)],
+        )
+
 
 ############# test parse key
 #############################
