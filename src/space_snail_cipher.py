@@ -49,16 +49,26 @@ def generate_spiral_path(length: int, orientation: int, gap: int) -> list[tuple[
     Returns ordered list of (row, col) coordinates.
     """
     orientation_tuples = ORIENTATIONS.get(orientation)
-    next_move = orientation_tuples[0]
-    turn_direction = orientation_tuples[1]
-    row, col = 0, 0
-    seq = []
-    seq.append((row, col))  # Start at center
-    for idx in range(0, length-1):
-        row += next_move[0]
-        col += next_move[1]
-        seq.append((row, col))
+    start_direction = orientation_tuples[0]
+    spin = orientation_tuples[1]
 
+    starting_point = (0, 0)
+
+    if spin == "CW":
+        dirs = CW_DIRS
+    else:
+        dirs = CCW_DIRS
+
+    start_idx = dirs.index(start_direction)
+
+    seq = [starting_point]
+    for step in range(1, length):
+        last_point = seq[-1]
+        nxt_idx = start_idx + step
+        row_inc, col_inc = dirs[nxt_idx]
+        new_tpl = (last_point[0] + row_inc,
+                  last_point[1] + col_inc)
+        seq.append(new_tpl)
     return seq
 
 
