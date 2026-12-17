@@ -203,6 +203,9 @@ class MyTestCase(unittest.TestCase):
             get_orientation_rules(9)
 
     #### we need to implement this to understand how to implement orientation
+    ###  these tests control orientation
+
+
     def test_length_one_returns_origin_only(self):
         self.assertEqual(generate_spiral_path(1, 1, 0), [(0, 0)])
 
