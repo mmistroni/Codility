@@ -48,7 +48,18 @@ def generate_spiral_path(length: int, orientation: int, gap: int) -> list[tuple[
     accounting for gap width and orientation turning rules.
     Returns ordered list of (row, col) coordinates.
     """
-    pass
+    orientation_tuples = ORIENTATIONS.get(orientation)
+    next_move = orientation_tuples[0]
+    turn_direction = orientation_tuples[1]
+    row, col = 0, 0
+    seq = []
+    seq.append((row, col))  # Start at center
+    for idx in range(0, length-1):
+        row += next_move[0]
+        col += next_move[1]
+        seq.append((row, col))
+
+    return seq
 
 
 def get_reading_order_permutation(path: list[tuple[int, int]], is_center_out: bool) -> list[int]:
